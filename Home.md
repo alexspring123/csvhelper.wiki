@@ -83,6 +83,28 @@ writer.append(list);// list为继承自com.alex.fileparse.csv.CsvBean的类
 
 writer.end(); 
 
+# 典型用法
+ CsvReader reader = new CsvReader("f:/agentorder_直营.csv", CSVAgentOrder.class);
+
+        CsvWriter writer = new CsvWriter("f:/111.csv", CSVAgentOrder.class);
+
+        writer.start();
+
+        List<CSVAgentOrder> list = reader.getBeans(50);
+
+        writer.append(list);
+
+        while (reader.hasMore()) {
+
+            list = reader.getBeans(50);
+
+            writer.append(list);
+
+        }
+
+        writer.end();
+
+
 欢迎大家使用，有问题可以联系 
 chengxinwen2005@163.com
 QQ:112914481
