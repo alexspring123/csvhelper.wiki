@@ -87,7 +87,7 @@
 
 # CsvReader使用方法
 
->文件较小，一次处理所有行的场景
+文件较小，一次处理所有行的场景
 
 >CsvReader<User> reader = new CsvReader("d:/test/user.csv", User.class);
 
@@ -102,7 +102,7 @@
 >}
 
 
-> 文件较大，分批处理的场景
+文件较大，分批处理的场景
 
 >CsvReader<User> reader = new CsvReader("d:/test/user.csv", User.class);
 
@@ -146,7 +146,7 @@
 
 # CsvRW使用方法
 
->文件较小，一次处理所有行的场景
+文件较小，一次处理所有行的场景
 
 >CsvRW<User> rw = new CsvRW("d:/test/user.csv", "d:/test/user_bak.csv", User.class);
 
@@ -164,7 +164,7 @@
 
 >}
 
-> 文件较大，分批处理的场景
+文件较大，分批处理的场景
 
 >CsvRW<User> reader = new CsvRW("d:/test/user.csv", "d:/test/user_bak.csv", User.class);
 
