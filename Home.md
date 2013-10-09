@@ -1,49 +1,44 @@
 在我们做项目的过程中，经常需要解析csv文件或者生成csv文件
 
-例如：我当前做的项目（B/S结构），客户习惯于使用excel编辑调整数据，然后导入到系统中，如果存在问题还可以下载导入结果的一个csv（标记那些行导入成功，哪些行导入失败，失败原因）
+例如：我当前做的项目（B/S结构），客户习惯于使用excel编辑调整数据，然后导入到系统中，如果存在问题还可以下载导入结果的一个csv（标记哪些行导入成功，哪些行导入失败，失败原因）
 这样程序员就必须要编写解析csv、生成csv的代码，其实这些与具体的业务逻辑无关；
-为了将程序员的精力集中在业务部分，而不需要关心csv文件解析与csv文件生成的细节，我创建了此项目来解决此问题；
+此项目致力于解放程序员工作，将精力集中在业务部分，而不需要关心csv文件解析与csv文件生成的细节；
 
-此项目提供了两个工具：csvReader和csvWriter
+此项目提供了3个工具：csvReader、csvWriter和csvRW
 
-1. csvReader：负责将csv文件转化为java对象列表，其中对数据进行了简单验证（是否能为空、字符最大长度、最大最小值、字符格式等等）
+1. csvReader：负责将csv文件转化为java对象列表，其中通过定义的标签对数据进行了简单验证（是否能为空、字符最大长度、最大最小值、字符格式等等）
 
-2. csvWriter：根据java对象列表生成csv文件
+2. csvWriter：根据java对象列表生成csv文件（标题来至于java类中属性的Column标签）
 
+3. csvRW：将csv文件转化为java对象列表，同时负责将结果会写到指定的csv文件中（在原来csv文件中增加了 “结果”和“错误原因”列）
 ***
 
-# 使用方法：
-为了方便大家理解，此处以具体例子讲解；
-我们假设现在有个user.csv文件，内容如下：
+# 使用示例：
+有个user.csv文件，内容如下：
 
-姓名,生日,年龄,身高,体重,工作岗位（现在）
+>姓名,生日,年龄,身高,体重,工作岗位（现在）
 
-"程新文",1984-11-28,30,1.73,67.5,程序员（开发二部）
+>"程新文",1984-11-28,30,1.73,67.5,程序员（开发二部）
 
-"王浩","1985-11-28","30",1.80,77.7,程序员
+>"王浩","1985-11-28","30",1.80,77.7,程序员
 
-## 步骤1、 创建与csv对应的java对象，类名随意，必须继承自com.alex.fileparse.csv.CsvBean
-在java对象的属性上增加标签（目前支持的标签有：@Column、@Max、@Min、@Pattern）
+编写一个与此csv文件对应的java类User.java
+> public class User {
+>@Column(name = "姓名", length = 10, nullable = false)private String name;
 
-@Column(name = "姓名", length = 10, nullable = false)
-private String column1;
+>@Column(name = "生日", nullable = false) @Pattern(value = "yyyyMMdd") private Date birthday;
 
-@Column(name = "生日", nullable = false)
-@Pattern(value = "yyyyMMdd")
-private Date column2;
+>@Column(name = "年龄", nullable = true) private int age;
 
-@Column(name = "年龄", nullable = true)
-private int column3;
+>@Column(name = "身高", nullable = true) private double high;
 
-@Column(name = "身高", nullable = true)
-private double column4;
+>@Column(name = "体重", nullable = true) private Double weight;
 
-@Column(name = "体重", nullable = true)
-private Double column5;
+>@Column(name = "工作岗位（现在）", nullable = true) private String position;
 
-@Column(name = "工作岗位（现在）", nullable = true)
-private String column6;
+>setter和getter省略
 
+>}
 标签说明：
 
 @column：定义列
@@ -61,6 +56,12 @@ value（默认值0）最小值，allowEqual（默认值false）表示是否可�
 @Pattern：对应列的字符正则式
 
 value（默认值“”）正则式，description（默认值“”）描述
+
+# CsvReader使用方法：
+## 步骤1、 创建与csv对应的java对象，类名随意，必须继承自com.alex.fileparse.csv.CsvBean
+在java对象的属性上增加标签（目前支持的标签有：@Column、@Max、@Min、@Pattern）
+
+
 
 ## 步骤2、调用csvReader.getBeans取得解析等到的java对象列表
 创建CsvReader，需要提供文件路径，java类
