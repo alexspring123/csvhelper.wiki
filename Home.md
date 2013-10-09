@@ -83,53 +83,108 @@
 
 >description：对于正则式的描述信息，默认值为空字符串
 
-# CsvReader使用方法：
-## 步骤1、 创建与csv对应的java对象，类名随意，必须继承自com.alex.fileparse.csv.CsvBean
-在java对象的属性上增加标签（目前支持的标签有：@Column、@Max、@Min、@Pattern）
+***
+
+# CsvReader使用方法
+
+>文件较小，一次处理所有行的场景
+
+>CsvReader<User> reader = new CsvReader("d:/test/user.csv", User.class);
+
+>try{
+
+>  List<User> list = reader.getAllBeans();
+
+>} finally {
+
+>   reader.close();
+
+>}
 
 
+> 文件较大，分批处理的场景
 
-## 步骤2、调用csvReader.getBeans取得解析等到的java对象列表
-创建CsvReader，需要提供文件路径，java类
+>CsvReader<User> reader = new CsvReader("d:/test/user.csv", User.class);
 
-CsvReader reader = new CsvReader(url.getPath() + FILE_NAME, TestObject.class);
+>try{
 
-调用getBeans方法取得解析后的TestObject，支持分批解析，其中参数等于0表示一次全部解析出来，如果大于0，表示每次解析多少条
+>  while(reader.hasMore()) {
 
-List<TestObject> list = reader.getBeans(0);
+>    List<User> list = reader.getBeans(50);
+     
+>    //业务代码
 
-返回的列表一定与csv文件记录行一致（去掉title行）
-如果TestObject.isValid()==false，表示此行验证失败，失败信息从getErrorMsg()中取得
+>  }
 
-## 根据javabean生成csv文件
-CsvWriter writer = new CsvWriter("f:/111.csv", CSVAgentOrder.class); 
+>} finally {
 
-writer.start();  
+>   reader.close();
 
-writer.append(list);// list为继承自com.alex.fileparse.csv.CsvBean的类 
+>}
 
-writer.end(); 
+返回的User数量与csv文件记录行一致（不包括标题行）
 
-# 典型用法
-        CsvReader reader = new CsvReader("f:/agentorder_直营.csv", CSVAgentOrder.class);
+如果user.isValid()==false，表示此行验证失败，失败信息从getErrorMsg()中取得
 
-        CsvWriter writer = new CsvWriter("f:/111.csv", CSVAgentOrder.class);
+***
 
-        writer.start();
+# CsvWrite使用方法
 
-        List<CSVAgentOrder> list = reader.getBeans(50);
+>CsvWriter writer = new CsvWriter("f:/user.csv", User.class); 
 
-        writer.append(list);
+>writer.start();
 
-        while (reader.hasMore()) {
+>List<User> userList = new ArrayList<User>();
 
-            list = reader.getBeans(50);
+>//构造user对象并加入userList列表中，此处user可以是自己手工构造，也可以通过csvReader读出来的对象 
 
-            writer.append(list);
+>writer.append(userList);
 
-        }
+>writer.end(); 
 
-        writer.end();
+***
+
+# CsvRW使用方法
+
+>文件较小，一次处理所有行的场景
+
+>CsvRW<User> rw = new CsvRW("d:/test/user.csv", "d:/test/user_bak.csv", User.class);
+
+>try{
+
+>  List<User> list = rw.getAllBeans();
+
+>  //增加业务代码，可以通过user.setResult方法来修改对象的处理结果，处理信息可以通过addMessage进行追加
+
+>  rw.writerBeans(list);
+
+>} finally {
+
+>   rw.close();
+
+>}
+
+> 文件较大，分批处理的场景
+
+>CsvRW<User> reader = new CsvRW("d:/test/user.csv", "d:/test/user_bak.csv", User.class);
+
+>try{
+
+>  while(reader.hasMore()) {
+
+>    List<User> list = reader.getBeans(50);
+     
+>    //增加业务代码，可以通过user.setResult方法来修改对象的处理结果，处理信息可以通过addMessage进行追加
+
+>    rw.writerBeans(list);
+
+>  }
+
+>} finally {
+
+>   rw.close();
+
+>}
 
 
 欢迎大家使用，有问题可以联系 
