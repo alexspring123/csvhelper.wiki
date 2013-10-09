@@ -24,6 +24,7 @@
 
 编写一个与此csv文件对应的java类User.java
 > public class User {
+
 >@Column(name = "姓名", length = 10, nullable = false)private String name;
 
 >@Column(name = "生日", nullable = false) @Pattern(value = "yyyyMMdd") private Date birthday;
@@ -39,23 +40,48 @@
 >setter和getter省略
 
 >}
+
 标签说明：
 
 @column：定义列
 
-属性name（默认值“”）对应csv列明，nullable（默认值false）表示是否能为空，needTab（默认值false）表示生成csv是否需要在前面增加tab键（因为如果全部是数值excel会显示为科学计数法，前面增加tab键则可以正常显示），length最大长度（默认值255），precision（默认值19）数值的总长度，scale（默认值4）数值的小数位数
+> 属性说明：
 
-@Max：对应列最大值
+>name：对应csv文件的列名，默认值为空字符串
 
-value（默认值0）最大值，allowEqual（默认值false）表示是否可以等于最大值
+>nullable：是否允许为空，默认值false）
 
-@Min：对应列最小值
+>needTab：生成csv文件时是否需要在字段前面增加tab键（因为如果全部是数值excel会显示为科学计数法，前面增加tab键则可以正常显示），默认值false
 
-value（默认值0）最小值，allowEqual（默认值false）表示是否可以等于最小值
+>length：字符最大长度，默认值255，仅对String类型的属性有效
 
-@Pattern：对应列的字符正则式
+>precision：数值的总长度，默认值19，仅对数值类型属性有效
 
-value（默认值“”）正则式，description（默认值“”）描述
+>scale：数值的小数位数，默认值4，仅对数值类型属性有效
+
+@Max：对应列最大值，仅对数值类型属性有效
+
+>属性说明：
+
+>value：最大值，默认值0
+
+>allowEqual：是否允许等于最大值，默认值false
+
+@Min：对应列最小值，仅对数值类型属性有效
+
+>属性说明：
+
+>value：最小值，默认值0
+
+>allowEqual：是否允许等于最小值，默认值false
+
+@Pattern：对应列的字符正则式，对于String、Date类型属性有效
+
+>属性说明：
+
+>value：正则表达式，默认值为空字符串
+
+>description：对于正则式的描述信息，默认值为空字符串
 
 # CsvReader使用方法：
 ## 步骤1、 创建与csv对应的java对象，类名随意，必须继承自com.alex.fileparse.csv.CsvBean
