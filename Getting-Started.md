@@ -1,12 +1,12 @@
 [what is csvhelper?](https://github.com/alexspring123/csvhelper/wiki/Getting-Started#what-is-csvhelper)
 
-[csvBean](https://github.com/alexspring123/csvhelper/wiki/Getting-Started#csvBean)
+[csvBean](https://github.com/alexspring123/csvhelper/wiki/Getting-Started#csvbean)
 
-[csvhReader](https://github.com/alexspring123/csvhelper/wiki/Getting-Started#csvhReader)
+[csvhReader](https://github.com/alexspring123/csvhelper/wiki/Getting-Started#csvhrReader)
 
-[csvWriter](https://github.com/alexspring123/csvhelper/wiki/Getting-Started#csvWriter)
+[csvWriter](https://github.com/alexspring123/csvhelper/wiki/Getting-Started#csvwriter)
 
-[csvRW](https://github.com/alexspring123/csvhelper/wiki/Getting-Started#csvRW)
+[csvRW](https://github.com/alexspring123/csvhelper/wiki/Getting-Started#csvrw)
 
 # what is csvhelper?
 在我们做项目的过程中，经常需要解析csv文件或者生成csv文件
