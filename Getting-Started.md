@@ -2,7 +2,7 @@
 
 [csvBean](https://github.com/alexspring123/csvhelper/wiki/Getting-Started#csvbean)
 
-[csvhReader](https://github.com/alexspring123/csvhelper/wiki/Getting-Started#csvhrReader)
+[csvReader](https://github.com/alexspring123/csvhelper/wiki/Getting-Started#csvreader)
 
 [csvWriter](https://github.com/alexspring123/csvhelper/wiki/Getting-Started#csvwriter)
 
