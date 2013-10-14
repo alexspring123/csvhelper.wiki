@@ -1,14 +1,14 @@
-[csvhelper是什么][csvhelper是什么]
+[what is csvhelper?](https://github.com/alexspring123/csvhelper/wiki/Getting-Started#what is csvhelper?)
 
-定义csvBean对象
+csvBean(#csvBean)
 
-使用csvhReader
+csvhReader(#csvhReader)
 
-使用csvWriter
+csvWriter(#csvWriter)
 
-使用csvRW
+csvRW(#csvRW)
 
-# csvhelper是什么
+# what is csvhelper?
 在我们做项目的过程中，经常需要解析csv文件或者生成csv文件
 
 例如：我当前做的项目（B/S结构），客户习惯于使用excel编辑调整数据，然后导入到系统中，如果存在问题还可以下载导入结果的一个csv（标记哪些行导入成功，哪些行导入失败，失败原因）
@@ -24,7 +24,7 @@
 3. csvRW：将csv文件转化为java对象列表，同时负责将结果会写到指定的csv文件中（在原来csv文件中增加了 “结果”和“错误原因”列）
 ***
 
-# 使用示例：
+# csvBean
 有个user.csv文件，内容如下：
 
 >姓名,生日,年龄,身高,体重,工作岗位（现在）
@@ -96,7 +96,7 @@
 
 ***
 
-# CsvReader使用方法
+# csvhReader
 
 文件较小，一次处理所有行的场景
 
@@ -139,7 +139,7 @@
 
 ***
 
-# CsvWrite使用方法
+# csvWriter
 
 >CsvWriter writer = new CsvWriter("f:/user.csv", User.class); 
 
@@ -155,7 +155,7 @@
 
 ***
 
-# CsvRW使用方法
+# csvRW
 
 文件较小，一次处理所有行的场景
 
