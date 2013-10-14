@@ -166,13 +166,13 @@
 
 文件较大，分批处理的场景
 
->CsvRW<User> reader = new CsvRW("d:/test/user.csv", "d:/test/user_bak.csv", User.class);
+>CsvRW<User> rw = new CsvRW("d:/test/user.csv", "d:/test/user_bak.csv", User.class);
 
 >try{
 
 >  while(reader.hasMore()) {
 
->    List<User> list = reader.getBeans(50);
+>    List<User> list = rw.getBeans(50);
      
 >    //增加业务代码，可以通过user.setResult方法来修改对象的处理结果，处理信息可以通过addMessage进行追加
 
