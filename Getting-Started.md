@@ -157,6 +157,12 @@
 
 # csvRW
 
+csvRW设计用来在验证失败时，希望原样输出原始文件并追加处理结果的场景
+
+通过csvRW的getAllBeans或getBeans方法取得的对象，可以通过调用其getContent()方法取得原始文件的行内容
+
+在调用csvRW的writerBeans方法时，内部是将每个csvBean对象的getContent()内容输出到文件（注意，此处与CsvWriter的实现不同）
+
 文件较小，一次处理所有行的场景
 
 >CsvRW<User> rw = new CsvRW("d:/test/user.csv", "d:/test/user_bak.csv", User.class);
