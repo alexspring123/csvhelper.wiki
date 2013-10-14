@@ -1,9 +1,14 @@
-[csvhelper是什么][]
+[csvhelper是什么][csvhelper是什么]
+
 定义csvBean对象
+
 使用csvhReader
+
 使用csvWriter
+
 使用csvRW
 
+# csvhelper是什么
 在我们做项目的过程中，经常需要解析csv文件或者生成csv文件
 
 例如：我当前做的项目（B/S结构），客户习惯于使用excel编辑调整数据，然后导入到系统中，如果存在问题还可以下载导入结果的一个csv（标记哪些行导入成功，哪些行导入失败，失败原因）
